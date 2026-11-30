@@ -1,6 +1,2 @@
-"C:\Users\KHUSHIS\OneDrive\Pictures\Screenshots\Screenshot 2026-11-29 222618.png"
-"C:\Users\KHUSHIS\OneDrive\Pictures\Screenshots\Screenshot 2026-11-29 222451.png"
-"C:\Users\KHUSHIS\OneDrive\Pictures\Screenshots\Screenshot (141).png"
-"C:\Users\KHUSHIS\OneDrive\Pictures\Screenshots\Screenshot (138) - Copy.png"
-"C:\Users\KHUSHIS\OneDrive\Pictures\Screenshots\Screenshot (139).png"
-"C:\Users\KHUSHIS\OneDrive\Pictures\Screenshots\Screenshot (140).png"
+![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/b2030a56e96edcd87a33569186d6de01d4499e03/Screenshot%202026-11-29%20222451.png)
+
