@@ -5,6 +5,31 @@ const empModal = new bootstrap.Modal(document.getElementById("empModal"));
 const delModal = new bootstrap.Modal(document.getElementById("delModal"));
 const colors = ["#667eea", "#f093fb", "#11998e", "#f7971e", "#ee0979", "#4facfe", "#764ba2"];
 
+/* ---------- Validation rules ---------- */
+const nameRegex = /^[A-Za-z][A-Za-z .'-]{1,99}$/;
+const salaryRegex = /^\d{1,8}(\.\d{1,2})?$/;
+
+// Name: only letters, space, dot, hyphen, apostrophe
+document.getElementById("empName").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/[^A-Za-z .'-]/g, "");
+});
+
+// Salary: block e, E, + and - keys
+document.getElementById("bsalary").addEventListener("keydown", e => {
+  if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
+});
+
+// Report inputs
+document.getElementById("prefixInput").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/[^A-Za-z]/g, "");
+});
+document.getElementById("yearsInput").addEventListener("keydown", e => {
+  if (["e", "E", "+", "-", "."].includes(e.key)) e.preventDefault();
+});
+document.getElementById("salaryInput").addEventListener("keydown", e => {
+  if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
+});
+
 /* ---------- Toast notifications ---------- */
 function showToast(title, msg, type = "success") {
   const icons = { success: "bi-check-lg", update: "bi-pencil-fill", delete: "bi-trash3-fill", error: "bi-exclamation-lg" };
@@ -154,8 +179,15 @@ async function saveEmployee() {
     bsalary: document.getElementById("bsalary").value
   };
   const err = document.getElementById("formError");
+
   if (!payload.empName || !payload.doj || !payload.gender || !payload.bsalary) {
     err.textContent = "All fields are required."; return;
+  }
+  if (!nameRegex.test(payload.empName)) {
+    err.textContent = "Name must contain only letters (no numbers or symbols, min 2 characters)."; return;
+  }
+  if (!salaryRegex.test(payload.bsalary)) {
+    err.textContent = "Salary must contain only digits (up to 2 decimals)."; return;
   }
   if (Number(payload.bsalary) <= 0) { err.textContent = "Salary must be greater than 0."; return; }
   if (new Date(payload.doj) > new Date()) { err.textContent = "Date of joining cannot be in the future."; return; }
