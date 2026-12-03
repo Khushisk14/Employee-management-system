@@ -208,10 +208,6 @@ Open your browser and visit:
 
 http://localhost:8080
 
-### Step 5: Access H2 Database Console (Optional)
-
-http://localhost:8080/h2-console
-
 Use the following connection details:
 
 - JDBC URL: `jdbc:h2:file:./data/empdb`
