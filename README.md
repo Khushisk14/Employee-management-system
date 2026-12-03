@@ -4,3 +4,9 @@
 ![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/14183ed870d064ef4ec8857df85cf2fd8f6944af/Screenshot%20(139).png)
 ![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/14183ed870d064ef4ec8857df85cf2fd8f6944af/Screenshot%20(140).png)
 ![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/14183ed870d064ef4ec8857df85cf2fd8f6944af/Screenshot%20(141).png)
+
+![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/9e436b74e0c38d3f385c6a703c8294bfa0a54ab9/Screenshot%202026-12-03%20215736.png)
+![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/9e436b74e0c38d3f385c6a703c8294bfa0a54ab9/Screenshot%20(143).png)
+
+![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/9e436b74e0c38d3f385c6a703c8294bfa0a54ab9/Screenshot%20(142).png)
+![image Alt](https://github.com/Khushisk14/Employee-management-system/blob/9e436b74e0c38d3f385c6a703c8294bfa0a54ab9/Screenshot%202026-12-03%20215656.png)
