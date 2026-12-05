@@ -6,12 +6,12 @@ const delModal = new bootstrap.Modal(document.getElementById("delModal"));
 const colors = ["#667eea", "#f093fb", "#11998e", "#f7971e", "#ee0979", "#4facfe", "#764ba2"];
 
 /* ---------- Validation rules ---------- */
-const nameRegex = /^[A-Za-z][A-Za-z .'-]{1,99}$/;
+const nameRegex = /^[A-Za-z]{2,100}$/;
 const salaryRegex = /^\d{1,8}(\.\d{1,2})?$/;
 
-// Name: only letters, space, dot, hyphen, apostrophe
+// Name: only small and capital letters, blocked while typing
 document.getElementById("empName").addEventListener("input", e => {
-  e.target.value = e.target.value.replace(/[^A-Za-z .'-]/g, "");
+  e.target.value = e.target.value.replace(/[^A-Za-z]/g, "");
 });
 
 // Salary: block e, E, + and - keys
@@ -29,6 +29,15 @@ document.getElementById("yearsInput").addEventListener("keydown", e => {
 document.getElementById("salaryInput").addEventListener("keydown", e => {
   if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
 });
+
+/* ---------- Gender radio helpers ---------- */
+function getGender() {
+  const r = document.querySelector('input[name="gender"]:checked');
+  return r ? r.value : "";
+}
+function setGender(value) {
+  document.querySelectorAll('input[name="gender"]').forEach(r => (r.checked = (r.value === value)));
+}
 
 /* ---------- Toast notifications ---------- */
 function showToast(title, msg, type = "success") {
@@ -143,7 +152,8 @@ function reportSalary() {
 /* ---------- Add / Update ---------- */
 function openAdd() {
   document.getElementById("modalTitle").textContent = "Add Employee";
-  ["empNo", "empName", "doj", "gender", "bsalary"].forEach(id => (document.getElementById(id).value = ""));
+  ["empNo", "empName", "doj", "bsalary"].forEach(id => (document.getElementById(id).value = ""));
+  setGender("");
   document.getElementById("doj").max = new Date().toISOString().split("T")[0];
   document.getElementById("formError").textContent = "";
   const btn = document.getElementById("saveBtn");
@@ -160,7 +170,7 @@ async function openEdit(id) {
     document.getElementById("empName").value = e.empName;
     document.getElementById("doj").value = e.doj;
     document.getElementById("doj").max = new Date().toISOString().split("T")[0];
-    document.getElementById("gender").value = e.gender;
+    setGender(e.gender);
     document.getElementById("bsalary").value = e.bsalary;
     document.getElementById("formError").textContent = "";
     const btn = document.getElementById("saveBtn");
@@ -175,7 +185,7 @@ async function saveEmployee() {
   const payload = {
     empName: document.getElementById("empName").value.trim(),
     doj: document.getElementById("doj").value,
-    gender: document.getElementById("gender").value,
+    gender: getGender(),
     bsalary: document.getElementById("bsalary").value
   };
   const err = document.getElementById("formError");
@@ -184,7 +194,7 @@ async function saveEmployee() {
     err.textContent = "All fields are required."; return;
   }
   if (!nameRegex.test(payload.empName)) {
-    err.textContent = "Name must contain only letters (no numbers or symbols, min 2 characters)."; return;
+    err.textContent = "Name must contain only letters (A-Z, a-z), minimum 2 characters."; return;
   }
   if (!salaryRegex.test(payload.bsalary)) {
     err.textContent = "Salary must contain only digits (up to 2 decimals)."; return;

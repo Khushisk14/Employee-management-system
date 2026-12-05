@@ -8,8 +8,8 @@ public record EmployeeDTO(
         Integer empNo,
 
         @NotBlank(message = "Name is required")
-        @Pattern(regexp = "^[A-Za-z][A-Za-z .'-]{1,99}$",
-                 message = "Name must contain only letters (min 2 characters)")
+        @Pattern(regexp = "^[A-Za-z]{2,100}$",
+                 message = "Name must contain only letters (minimum 2 characters)")
         String empName,
 
         @NotNull(message = "Date of joining is required")

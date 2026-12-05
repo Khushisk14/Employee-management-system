@@ -97,25 +97,39 @@
       </div>
       <div class="modal-body">
         <input type="hidden" id="empNo">
+
         <div class="mb-3">
           <label class="form-label">Name</label>
-          <input id="empName" class="form-control" maxlength="100" placeholder="Full name" pattern="[A-Za-z][A-Za-z .'-]{1,99}" title="Letters only">
+          <input id="empName" class="form-control" maxlength="100" placeholder="Full name"
+                 pattern="[A-Za-z]{2,100}" title="Only letters (A-Z, a-z)">
         </div>
+
         <div class="mb-3">
           <label class="form-label">Date of Joining</label>
           <input id="doj" type="date" class="form-control">
         </div>
+
         <div class="mb-3">
-          <label class="form-label">Gender</label>
-          <select id="gender" class="form-select">
-            <option value="">Select...</option>
-            <option>Male</option><option>Female</option><option>Other</option>
-          </select>
+          <label class="form-label d-block">Gender</label>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" id="genderMale" value="Male">
+            <label class="form-check-label" for="genderMale">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="Female">
+            <label class="form-check-label" for="genderFemale">Female</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" id="genderOther" value="Other">
+            <label class="form-check-label" for="genderOther">Other</label>
+          </div>
         </div>
+
         <div class="mb-3">
           <label class="form-label">Basic Salary</label>
           <input id="bsalary" type="number" step="0.01" min="0.01" class="form-control" placeholder="e.g. 45000">
         </div>
+
         <div id="formError" class="text-danger small"></div>
       </div>
       <div class="modal-footer border-0">
